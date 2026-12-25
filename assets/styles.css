@@ -1,0 +1,216 @@
+/*
+ * Styles of the cookie bar and the settings dialog.
+ *
+ * A website sets the look with these custom properties, on `:root` or on a parent element:
+ *   --consent-primary     the primary button, the links and the checkboxes
+ *   --consent-secondary   the secondary text
+ *   --consent-background  the background of the bar and the dialog
+ *   --consent-text        the text
+ *   --consent-radius      the corner radius
+ */
+
+.consent-bar,
+.consent-dialog {
+  --_primary: var(--consent-primary, #1a56db);
+  --_secondary: var(--consent-secondary, #6b7280);
+  --_background: var(--consent-background, #fff);
+  --_text: var(--consent-text, #111827);
+  --_radius: var(--consent-radius, .5rem);
+  --_line: color-mix(in srgb, var(--_text) 15%, transparent);
+
+  box-sizing: border-box;
+  background: var(--_background);
+  color: var(--_text);
+  border: 1px solid var(--_line);
+  border-radius: var(--_radius);
+  font-size: .9375rem;
+  line-height: 1.5;
+}
+
+.consent-bar *,
+.consent-dialog * {
+  box-sizing: border-box;
+}
+
+/* the bar: a compact box in the bottom left corner; full width on a phone */
+
+.consent-bar {
+  position: fixed;
+  left: 1rem;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 75000;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.25rem;
+  padding: 1.5rem;
+  box-shadow: 0 .75rem 2.5rem rgb(0 0 0 / 18%);
+}
+
+.consent-bar-message {
+  margin: 0;
+  color: inherit;
+  font-size: inherit;
+  line-height: inherit;
+}
+
+.consent-link {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+
+.consent-link:hover {
+  color: var(--_primary);
+}
+
+.consent-bar-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+}
+
+@media (min-width: 48rem) {
+  .consent-bar {
+    left: 1.5rem;
+    right: auto;
+    bottom: 1.5rem;
+    max-width: 30rem;
+  }
+}
+
+/* the buttons of the package; a website can replace them with its own classes */
+
+.consent-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: .5rem 1rem;
+  border: 1px solid var(--_line);
+  border-radius: var(--_radius);
+  background: none;
+  color: var(--_text);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color .2s, color .2s, border-color .2s;
+}
+
+.consent-btn:hover {
+  border-color: var(--_text);
+}
+
+.consent-btn-primary {
+  border-color: var(--_primary);
+  background: var(--_primary);
+  color: var(--_background);
+}
+
+.consent-btn-primary:hover {
+  border-color: var(--_primary);
+  filter: brightness(1.1);
+}
+
+/* the settings dialog */
+
+.consent-dialog {
+  width: calc(100% - 2rem);
+  max-width: 37.5rem;
+  max-height: calc(100% - 2rem);
+  padding: 0;
+  overflow: auto;
+}
+
+.consent-dialog::backdrop {
+  background: rgb(0 0 0 / 50%);
+}
+
+.consent-dialog-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.25rem 1.5rem;
+  border-bottom: 1px solid var(--_line);
+}
+
+.consent-dialog-title {
+  margin: 0;
+  color: inherit;
+  font-size: 1.125rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.consent-dialog-close {
+  padding: .25rem;
+  border: 0;
+  background: none;
+  color: var(--_secondary);
+  font-size: 1.25rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.consent-dialog-close:hover {
+  color: var(--_text);
+}
+
+.consent-dialog-body {
+  padding: 1.25rem 1.5rem;
+}
+
+.consent-dialog-intro {
+  margin: 0 0 .75rem;
+  color: inherit;
+  font-size: inherit;
+  line-height: 1.6;
+}
+
+.consent-dialog-row {
+  display: flex;
+  flex-direction: column;
+  gap: .25rem;
+  padding: .75rem 0;
+  border-bottom: 1px solid var(--_line);
+}
+
+.consent-dialog-row:last-child {
+  border-bottom: 0;
+}
+
+.consent-dialog-label {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.consent-dialog-checkbox {
+  width: 1.125rem;
+  height: 1.125rem;
+  margin: 0;
+  accent-color: var(--_primary);
+}
+
+.consent-dialog-checkbox:disabled,
+.consent-dialog-checkbox:disabled + .consent-dialog-label-text {
+  cursor: default;
+  opacity: .6;
+}
+
+.consent-dialog-description {
+  margin: 0 0 0 1.875rem;
+  color: var(--_secondary);
+  font-size: .875rem;
+  line-height: 1.5;
+}
+
+.consent-dialog-foot {
+  display: flex;
+  justify-content: flex-end;
+  padding: 1rem 1.5rem;
+  border-top: 1px solid var(--_line);
+}
