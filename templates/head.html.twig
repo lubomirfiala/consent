@@ -1,0 +1,24 @@
+{#
+  The page head part of the consent package: the config and the two built files.
+  Include it in <head>. The container ID of the tag manager does not come from here:
+  on a Sulu website the analytics record of the webspace adds it, on other websites
+  the page has a <meta name="consent-gtm-id"> tag.
+
+  Variables:
+    locale            the language of the cookie bar and the settings dialog
+    policyUrl         optional: the link to the cookie policy
+    consentLogUrl     optional: the endpoint that records each choice
+    buttonClasses     optional, { primary, secondary }: website classes for the buttons
+    buttonLabelClass  optional: the class of the label element inside a button
+    ctaSelector       optional: the CSS selector of the links that send `cta_click`
+#}
+<script type="application/json" id="consent-config">{{ {
+    locale: locale|default('en'),
+    policyUrl: policyUrl|default(''),
+    consentLogUrl: consentLogUrl|default(''),
+    buttonClasses: buttonClasses|default({}),
+    buttonLabelClass: buttonLabelClass|default(''),
+    ctaSelector: ctaSelector|default(''),
+}|json_encode(constant('JSON_HEX_TAG') b-or constant('JSON_HEX_AMP'))|raw }}</script>
+<link rel="stylesheet" href="{{ lubomirfiala_consent_asset('consent.css') }}">
+<script async src="{{ lubomirfiala_consent_asset('consent.js') }}"></script>
