@@ -1,0 +1,23 @@
+{
+    "name": "@lubomirfiala/consent",
+    "private": true,
+    "type": "module",
+    "description": "Build tools of the lubomirfiala/consent Composer package",
+    "license": "MIT",
+    "scripts": {
+        "build": "vite build && vite build --config vite.import.config.ts && tsc -p tsconfig.types.json",
+        "lint": "eslint assets tests",
+        "tsc": "tsc --noEmit",
+        "test": "vitest run",
+        "check": "npm run lint && npm run tsc && npm run test && npm run build"
+    },
+    "devDependencies": {
+        "@eslint/js": "^10.0.1",
+        "eslint": "^10.17.0",
+        "jsdom": "^31.3.0",
+        "typescript": "^6.0.3",
+        "typescript-eslint": "^8.77.0",
+        "vite": "^8.4.6",
+        "vitest": "^5.1.2"
+    }
+}

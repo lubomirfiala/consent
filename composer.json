@@ -1,0 +1,32 @@
+{
+    "name": "lubomirfiala/consent",
+    "type": "symfony-bundle",
+    "description": "Cookie consent with Google Consent Mode v2 and Google Tag Manager, for Symfony and Sulu websites",
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "Lubomír Fiala"
+        }
+    ],
+    "require": {
+        "php": "^8.2",
+        "symfony/config": "^6.4 || ^7.0 || ^8.0",
+        "symfony/dependency-injection": "^6.4 || ^7.0 || ^8.0",
+        "symfony/http-kernel": "^6.4 || ^7.0 || ^8.0",
+        "symfony/twig-bundle": "^6.4 || ^7.0 || ^8.0",
+        "twig/twig": "^3.0"
+    },
+    "suggest": {
+        "symfony/asset": "The head partial then uses the base path and the CDN settings of the website for its file addresses"
+    },
+    "autoload": {
+        "psr-4": {
+            "Lubomirfiala\\Consent\\": "src/"
+        }
+    },
+    "extra": {
+        "branch-alias": {
+            "dev-main": "0.1.x-dev"
+        }
+    }
+}

@@ -1,0 +1,7 @@
+# The build tools of the package run in this container. See the Makefile.
+services:
+    node:
+        image: node:24-alpine
+        working_dir: /app
+        volumes:
+            - ./:/app
