@@ -1,0 +1,13 @@
+# Files that a website does not need. Composer leaves them out of an installed release.
+/tests export-ignore
+/compose.yaml export-ignore
+/Makefile export-ignore
+/eslint.config.mjs export-ignore
+/package.json export-ignore
+/package-lock.json export-ignore
+/tsconfig.json export-ignore
+/tsconfig.types.json export-ignore
+/vite.config.ts export-ignore
+/vite.import.config.ts export-ignore
+/.gitignore export-ignore
+/.gitattributes export-ignore
