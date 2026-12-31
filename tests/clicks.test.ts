@@ -14,7 +14,7 @@ function clickLink(html: string): void {
   // the test environment has no navigation
   document.body.addEventListener('click', (event) => { event.preventDefault(); });
   // a click on a child element must count for its link
-  (document.querySelector<HTMLElement>('[data-target]') ?? document.querySelector('a'))?.click();
+  (document.querySelector<HTMLElement>('[data-target]') ?? document.body.firstElementChild as HTMLElement | null)?.click();
 }
 
 describe('click events', () => {
@@ -54,6 +54,29 @@ describe('click events', () => {
     clickLink(`<a class="btn" href="/x">${'a'.repeat(150)}</a>`);
 
     expect(dataLayerEntries()).toEqual([expect.objectContaining({ link_text: 'a'.repeat(100) })]);
+  });
+
+  it('sends cta_click for a button, with an empty link_url', () => {
+    stop = trackClicks({ ...config, ctaSelector: '.btn' });
+    clickLink('<button type="button" class="btn"><span data-target>Open the form</span></button>');
+
+    expect(dataLayerEntries()).toEqual([{ event: 'cta_click', link_text: 'Open the form', link_url: '' }]);
+  });
+
+  it('sends cta_click for a link without an href', () => {
+    stop = trackClicks({ ...config, ctaSelector: '.btn' });
+    clickLink('<a class="btn" role="button">Open the form</a>');
+
+    expect(dataLayerEntries()).toEqual([{ event: 'cta_click', link_text: 'Open the form', link_url: '' }]);
+  });
+
+  it('takes link_url from the link around a matching element', () => {
+    stop = trackClicks({ ...config, ctaSelector: '.btn' });
+    clickLink('<a href="/contact"><span class="btn" data-target>Contact</span></a>');
+
+    expect(dataLayerEntries()).toEqual([
+      { event: 'cta_click', link_text: 'Contact', link_url: new URL('/contact', location.href).href },
+    ]);
   });
 
   it('sends nothing for other links and without a selector', () => {
