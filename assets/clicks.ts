@@ -50,8 +50,9 @@ export function trackClicks(config: ConsentConfig): () => void {
     }
   };
 
-  document.addEventListener('click', onClick);
+  // The capture phase: website code that stops a click in the bubble phase must not hide the click.
+  document.addEventListener('click', onClick, true);
   return () => {
-    document.removeEventListener('click', onClick);
+    document.removeEventListener('click', onClick, true);
   };
 }
