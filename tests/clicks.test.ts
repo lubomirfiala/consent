@@ -79,6 +79,30 @@ describe('click events', () => {
     ]);
   });
 
+  it('sends the events when website code stops the click', () => {
+    stop = trackClicks({ ...config, ctaSelector: '.btn' });
+    document.body.innerHTML = '<button type="button" class="btn">Open the form</button><a href="tel:+420123456789">Call</a>';
+    document.body.querySelectorAll<HTMLElement>('button, a').forEach((element) => {
+      element.addEventListener('click', (event) => {
+        event.preventDefault();
+        event.stopPropagation();
+      });
+      element.click();
+    });
+
+    expect(dataLayerEntries()).toEqual([
+      { event: 'cta_click', link_text: 'Open the form', link_url: '' },
+      { event: 'contact_click', method: 'phone' },
+    ]);
+  });
+
+  it('sends nothing after the stop function', () => {
+    trackClicks({ ...config, ctaSelector: '.btn' })();
+    clickLink('<button type="button" class="btn">Open the form</button>');
+
+    expect(dataLayerEntries()).toEqual([]);
+  });
+
   it('sends nothing for other links and without a selector', () => {
     stop = trackClicks({ ...config, ctaSelector: 'a.btn' });
     clickLink('<a href="/contact">Contact</a>');
