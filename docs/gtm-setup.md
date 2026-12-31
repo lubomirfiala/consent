@@ -51,7 +51,7 @@ The button texts are in the language of the website. The tables use the English 
 |---|---|---|
 | `consent_update` | The visitor made or changed the choice | `consent_analytics`, `consent_marketing`: each `true` or `false` |
 | `contact_click` | A click on a phone link or an e-mail link | `method`: `phone` or `email` |
-| `cta_click` | A click on a button link, if the website configured a selector for such links | `link_text`: the button text, 100 characters at most; `link_url`: the target address |
+| `cta_click` | A click on a call-to-action link or button, if the website configured a selector for such elements | `link_text`: the button text, 100 characters at most; `link_url`: the target address, empty for a button without one |
 
 No event contains personal data. A phone link or an e-mail link never sends its number or address.
 

@@ -56,7 +56,7 @@ Put this into the `<head>` of your webspace template:
     consentLogUrl: '/api/cookie_consent',
     buttonClasses: { primary: 'btn primary', secondary: 'btn outline' },
     buttonLabelClass: 'content',
-    ctaSelector: 'a.btn',
+    ctaSelector: '.btn',
 }, with_context = false) }}
 ```
 
@@ -121,7 +121,7 @@ The head partial takes these variables. Without Symfony, the same names are the 
 | `consentLogUrl` | An address that gets a request for each choice. See [The server log](#the-server-log). | no request |
 | `buttonClasses` | `{ primary, secondary }`: classes of your website for the buttons, in place of the classes of the package. | the buttons of the package |
 | `buttonLabelClass` | The class of the `<span>` inside each button, if your button styles need one. | `consent-btn-label` |
-| `ctaSelector` | A CSS selector. A click on a link that matches it sends the `cta_click` event. | no `cta_click` event |
+| `ctaSelector` | A CSS selector. A click on an element that matches it sends the `cta_click` event. The element can be a link or a button. | no `cta_click` event |
 
 More than one `consent-gtm-id` meta tag loads more than one container.
 
@@ -167,7 +167,7 @@ Then the event `consent_update` follows.
 |---|---|---|
 | `consent_update` | The visitor made or changed the choice | `consent_analytics`, `consent_marketing`: `true` or `false` |
 | `contact_click` | A click on a `tel:` or `mailto:` link | `method`: `phone` or `email` |
-| `cta_click` | A click on a link that matches `ctaSelector` | `link_text` (100 characters at most), `link_url` |
+| `cta_click` | A click on an element that matches `ctaSelector` | `link_text` (100 characters at most), `link_url` (empty when the element has no target address) |
 
 A contact link never sends its number or its address.
 
